@@ -10,7 +10,8 @@ settings:
 whitelisted-namespaces:
   - "minecraft"
   - "global_utility"
-  - "soulbound"
+  - "soulbound" # 来自模组的“灵魂绑定”
+  - "soulbound_enchantment" # 来自数据包 soulbound enchantment 的“灵魂绑定”
 
 messages:
   conflict-warning: "&c[EnchantIsolation] 无法融合不同法术源的附魔！"
