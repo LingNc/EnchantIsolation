@@ -133,9 +133,8 @@ messages:
 
 
 4. **测试用例 D (附魔台)**：
-* 拿着一把已有 `datapack_A` 附魔的剑去附魔台。
-* **结果**：预览选项中不应出现 `datapack_B` 的附魔。
-这是一个为您定制的详细 **EnchantIsolation 插件实施计划书**。
+* 拿着一把剑去附魔台，选中了 `datapack_A` 的附魔。
+* **结果**：附魔的额外结果不应出现 `datapack_B` 的附魔。
 
 ---
 
@@ -333,7 +332,7 @@ public void onEnchantItem(EnchantItemEvent event) {
 | **同源合并** | 铁砧：A包剑 + A包书 | ✅ 成功 |
 | **异源冲突** | 铁砧：A包剑 + B包书 | ❌ **结果栏为空 (阻止)** |
 | **混合兼容** | 铁砧：A包剑 + 原版书 | ✅ 成功 (混合模式下) |
-| **附魔台污染** | 附魔台：放入已含A包附魔的剑 | 👁️ 预览中仅出现 A包或原版附魔 |
+| **附魔台互斥** | 附魔台：放入剑 | 👁️ 附魔成功之后即使有额外的附魔也不会来自不同的数据包 |
 | **无损祛魔** | 砂轮：祛魔后的A包剑 | ✅ 变回无属性，可接受B包附魔 |
 
 ---
@@ -347,6 +346,7 @@ public void onEnchantItem(EnchantItemEvent event) {
 whitelist:
   - "minecraft"
   - "veinminer" # 示例：连锁挖矿
+  - "soulbound" # 示例：灵魂绑定
 
 # 模式: MIXED (推荐, 允许数据包+原版) / STRICT (严格, 仅允许单一来源)
 mode: "MIXED"
