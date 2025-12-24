@@ -1,0 +1,11 @@
+name: EnchantIsolation
+version: '1.0.0'
+main: com.lingnc.enchantisolation.EnchantIsolation
+api-version: '1.21'
+permissions:
+  enchantisolation.bypass:
+    description: 允许绕过附魔隔离检查。
+    default: false
+  enchantisolation.admin:
+    description: 允许重载插件配置。
+    default: op
