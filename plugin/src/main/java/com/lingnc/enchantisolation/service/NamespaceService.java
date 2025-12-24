@@ -4,8 +4,11 @@ import com.lingnc.enchantisolation.config.Mode;
 import com.lingnc.enchantisolation.config.PluginSettings;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -17,11 +20,20 @@ public final class NamespaceService {
     }
 
     public String findDominantNamespace(ItemStack item) {
-        if (item == null || !item.hasItemMeta() || item.getEnchantments().isEmpty()) {
+        if (item == null || !item.hasItemMeta()) {
             return null;
         }
-        Set<Enchantment> enchants = item.getEnchantments().keySet();
-        return findDominantNamespace(enchants);
+
+        Map<Enchantment, Integer> allEnchants = new HashMap<>(item.getEnchantments());
+        ItemMeta meta = item.getItemMeta();
+        if (meta instanceof EnchantmentStorageMeta storageMeta) {
+            allEnchants.putAll(storageMeta.getStoredEnchants());
+        }
+
+        if (allEnchants.isEmpty()) {
+            return null;
+        }
+        return findDominantNamespace(allEnchants.keySet());
     }
 
     public String findDominantNamespace(Map<Enchantment, Integer> enchantments) {
