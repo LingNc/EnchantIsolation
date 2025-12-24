@@ -5,6 +5,7 @@ import com.lingnc.enchantisolation.config.PluginSettings;
 import com.lingnc.enchantisolation.service.NamespaceService;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.bukkit.GameMode;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -38,8 +39,12 @@ public final class AnvilListener implements Listener {
     @EventHandler
     public void onPrepareAnvil(PrepareAnvilEvent event) {
         HumanEntity viewer = event.getView().getPlayer();
-        if (viewer instanceof Player player && player.hasPermission("enchantisolation.bypass")) {
-            return;
+        if (viewer instanceof Player player) {
+            boolean isCreative = player.getGameMode() == GameMode.CREATIVE;
+            boolean hasBypassPerm = player.hasPermission("enchantisolation.bypass");
+            if (isCreative || hasBypassPerm) {
+                return;
+            }
         }
 
         AnvilInventory inventory = event.getInventory();

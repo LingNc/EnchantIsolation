@@ -22,3 +22,6 @@ NamespaceService 现在对物品类型为 AIR 的情况直接返回 null，合�
 静默提示：冲突消息现在仅当 messages.conflict-warning 非空时才发送，允许通过把配置设为 "" 实现“只阻断、不提示” AnvilListener.java:84-98。
 命令迁移：移除 paper-plugin.yml 的 commands 段，改用 Paper Brigadier + LifecycleEvents 注册 /enchantisolation (别名 ei)，支持热重载配置 paper-plugin.yml:1-11 EnchantIsolation.java:8-58 EnchantIsolationCommand.java:1-49。
 命令权限：bypass 默认关闭，admin 仍为 op。
+### feat 5
+铁砧：玩家为 CREATIVE 或拥有 enchantisolation.bypass 时直接放行，不再拦截 AnvilListener.java:10-63。
+附魔台：同样对 CREATIVE 或旁路权限跳过清洗 EnchantingListener.java:10-46。

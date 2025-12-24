@@ -4,6 +4,7 @@ import com.lingnc.enchantisolation.EnchantIsolation;
 import com.lingnc.enchantisolation.config.Mode;
 import com.lingnc.enchantisolation.config.PluginSettings;
 import com.lingnc.enchantisolation.service.NamespaceService;
+import org.bukkit.GameMode;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -32,8 +33,12 @@ public final class EnchantingListener implements Listener {
     @EventHandler
     public void onEnchantItem(EnchantItemEvent event) {
         Player player = event.getEnchanter();
-        if (player != null && player.hasPermission("enchantisolation.bypass")) {
-            return;
+        if (player != null) {
+            boolean isCreative = player.getGameMode() == GameMode.CREATIVE;
+            boolean hasBypassPerm = player.hasPermission("enchantisolation.bypass");
+            if (isCreative || hasBypassPerm) {
+                return;
+            }
         }
 
         Map<Enchantment, Integer> enchantsToAdd = event.getEnchantsToAdd();
