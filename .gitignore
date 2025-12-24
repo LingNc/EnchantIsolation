@@ -1,0 +1,12 @@
+*
+!*/
+!*.*
+
+plugin/libs
+plugin/target
+build
+
+*_context.md
+paper*.md
+
+!LICENSE
