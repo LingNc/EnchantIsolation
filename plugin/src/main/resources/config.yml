@@ -1,0 +1,17 @@
+# EnchantIsolation 配置
+settings:
+  # MIXED: 允许 数据包 + 原版/白名单，但阻止 数据包 A + 数据包 B。
+  # STRICT: 一旦物品带有非白名单的命名空间，则只能添加相同的命名空间（原版附魔将被阻止）。
+  mode: MIXED
+  # 在控制台打印详细的命名空间判定信息
+  debug: false
+
+# 被视为中立的命名空间（在 MIXED 模式下可以与任何来源共存）
+whitelisted-namespaces:
+  - "minecraft"
+  - "global_utility"
+  - "soulbound" # 来自模组的“灵魂绑定”
+  - "soulbound_enchantment" # 来自数据包 soulbound enchantment 的“灵魂绑定”
+
+messages:
+  conflict-warning: "&c[EnchantIsolation] 无法融合不同法术源的附魔！"
