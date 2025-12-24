@@ -2,6 +2,7 @@ package com.lingnc.enchantisolation.service;
 
 import com.lingnc.enchantisolation.config.Mode;
 import com.lingnc.enchantisolation.config.PluginSettings;
+import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
@@ -20,14 +21,19 @@ public final class NamespaceService {
     }
 
     public String findDominantNamespace(ItemStack item) {
-        if (item == null || !item.hasItemMeta()) {
+        if (item == null || item.getType() == Material.AIR || !item.hasItemMeta()) {
             return null;
         }
 
         Map<Enchantment, Integer> allEnchants = new HashMap<>(item.getEnchantments());
         ItemMeta meta = item.getItemMeta();
-        if (meta instanceof EnchantmentStorageMeta storageMeta) {
+        if (meta instanceof EnchantmentStorageMeta storageMeta && storageMeta.hasStoredEnchants()) {
             allEnchants.putAll(storageMeta.getStoredEnchants());
+        }
+
+        if (settings.debug()) {
+            System.out.println("[EnchantIsolation DEBUG] Checking item: " + item.getType());
+            System.out.println("[EnchantIsolation DEBUG] Enchants found: " + allEnchants.size());
         }
 
         if (allEnchants.isEmpty()) {
@@ -50,6 +56,9 @@ public final class NamespaceService {
         for (Enchantment enchantment : enchantments) {
             String namespace = enchantment.getKey().getNamespace().toLowerCase();
             if (!isWhitelisted(namespace)) {
+                if (settings.debug()) {
+                    System.out.println("[EnchantIsolation DEBUG] Dominant namespace identified: " + namespace);
+                }
                 return namespace;
             }
         }

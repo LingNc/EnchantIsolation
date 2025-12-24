@@ -43,6 +43,13 @@ public final class AnvilListener implements Listener {
         String leftNamespace = namespaceService.findDominantNamespace(left);
         String rightNamespace = namespaceService.findDominantNamespace(right);
 
+        if (settings.debug()) {
+            plugin.getLogger().info(String.format("[Anvil] left=%s right=%s mode=%s",
+                    leftNamespace == null ? "none" : leftNamespace,
+                    rightNamespace == null ? "none" : rightNamespace,
+                    settings.mode()));
+        }
+
         boolean shouldBlock = namespaceService.shouldBlockAnvil(leftNamespace, rightNamespace);
         if (!shouldBlock) {
             return;
