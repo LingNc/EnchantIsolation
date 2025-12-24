@@ -1,0 +1,8 @@
+name: EnchantIsolation
+version: '1.0.0'
+main: com.lingnc.enchantisolation.EnchantIsolation
+api-version: '1.21'
+permissions:
+  enchantisolation.bypass:
+    description: Allows bypassing enchantment isolation checks.
+    default: op

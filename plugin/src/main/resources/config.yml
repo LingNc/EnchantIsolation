@@ -1,0 +1,16 @@
+# EnchantIsolation configuration
+settings:
+  # MIXED: allow datapack + vanilla/whitelist, but block datapack A + datapack B.
+  # STRICT: once an item carries a non-whitelisted namespace, only the same namespace may be added (vanilla is blocked).
+  mode: MIXED
+  # Print detailed namespace decisions to console
+  debug: false
+
+# Namespaces treated as neutral (can coexist with any source in MIXED mode)
+whitelisted-namespaces:
+  - "minecraft"
+  - "global_utility"
+  - "soulbound"
+
+messages:
+  conflict-warning: "&c[EnchantIsolation] 无法融合不同法术源的附魔！"
