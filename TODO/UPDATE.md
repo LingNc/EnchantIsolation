@@ -18,3 +18,7 @@ NamespaceService 现在对物品类型为 AIR 的情况直接返回 null，合�
 命名空间服务支持合并普通附魔与存储附魔，提供集合式检测 getActiveNamespaces、checkConflict，保留原有接口以兼容附魔台逻辑 NamespaceService.java:1-144。
 铁砧监听改为集合互斥判定，使用 SLF4J 输出调试，增加 1.5s Actionbar 频率限制，并支持 reload 更新设置 AnvilListener.java:1-96。
 附魔台监听器支持 reload 刷新配置 EnchantingListener.java:1-47。
+### feat 4
+静默提示：冲突消息现在仅当 messages.conflict-warning 非空时才发送，允许通过把配置设为 "" 实现“只阻断、不提示” AnvilListener.java:84-98。
+命令迁移：移除 paper-plugin.yml 的 commands 段，改用 Paper Brigadier + LifecycleEvents 注册 /enchantisolation (别名 ei)，支持热重载配置 paper-plugin.yml:1-11 EnchantIsolation.java:8-58 EnchantIsolationCommand.java:1-49。
+命令权限：bypass 默认关闭，admin 仍为 op。

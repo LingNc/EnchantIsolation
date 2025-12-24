@@ -78,10 +78,15 @@ public final class AnvilListener implements Listener {
     }
 
     private void sendRateLimitedMessage(Player player) {
+        String msgConfig = settings.conflictWarning();
+        if (msgConfig == null || msgConfig.trim().isEmpty()) {
+            return; // silent mode when message is empty
+        }
+
         long now = System.currentTimeMillis();
         Long last = messageCooldowns.get(player);
         if (last == null || (now - last) > COOLDOWN_MS) {
-            Component message = LegacyComponentSerializer.legacyAmpersand().deserialize(settings.conflictWarning());
+            Component message = LegacyComponentSerializer.legacyAmpersand().deserialize(msgConfig);
             player.sendActionBar(message);
             messageCooldowns.put(player, now);
         }

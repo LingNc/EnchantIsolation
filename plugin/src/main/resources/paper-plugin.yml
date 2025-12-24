@@ -9,9 +9,3 @@ permissions:
   enchantisolation.admin:
     description: 允许重载插件配置。
     default: op
-
-commands:
-  enchantisolation:
-    description: EnchantIsolation 主命令
-    usage: /enchantisolation reload
-    aliases: [ei]

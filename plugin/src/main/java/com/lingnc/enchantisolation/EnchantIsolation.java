@@ -5,8 +5,11 @@ import com.lingnc.enchantisolation.config.PluginSettings;
 import com.lingnc.enchantisolation.listener.AnvilListener;
 import com.lingnc.enchantisolation.listener.EnchantingListener;
 import com.lingnc.enchantisolation.service.NamespaceService;
-import org.bukkit.command.PluginCommand;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 public final class EnchantIsolation extends JavaPlugin {
     private PluginSettings settings;
@@ -19,10 +22,15 @@ public final class EnchantIsolation extends JavaPlugin {
         saveDefaultConfig();
         reloadPluginSettings();
 
-        PluginCommand command = getCommand("enchantisolation");
-        if (command != null) {
-            command.setExecutor(new EnchantIsolationCommand(this));
-        }
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            Commands commands = event.registrar();
+            commands.register(
+                    "enchantisolation",
+                    "EnchantIsolation main command",
+                    List.of("ei"),
+                    new EnchantIsolationCommand(this)
+            );
+        });
 
         this.anvilListener = new AnvilListener(this, namespaceService, settings);
         this.enchantingListener = new EnchantingListener(this, namespaceService, settings);
