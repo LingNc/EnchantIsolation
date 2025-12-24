@@ -1,12 +1,16 @@
 # EnchantIsolation configuration
 settings:
   # MIXED: allow datapack + vanilla/whitelist, but block datapack A + datapack B.
+  # MIXED: 允许 数据包 + 原版/白名单，但阻止 数据包 A + 数据包 B。
   # STRICT: once an item carries a non-whitelisted namespace, only the same namespace may be added (vanilla is blocked).
+  # STRICT: 一旦物品带有非白名单的命名空间，则只能添加相同的命名空间（原版附魔将被阻止）。
   mode: MIXED
   # Print detailed namespace decisions to console
+  # 在控制台打印详细的命名空间判定信息
   debug: false
 
 # Namespaces treated as neutral (can coexist with any source in MIXED mode)
+# 被视为中立的命名空间（在 MIXED 模式下可以与任何来源共存）
 whitelisted-namespaces:
   - "minecraft"
   - "global_utility"
