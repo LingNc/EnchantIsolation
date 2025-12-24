@@ -5,7 +5,6 @@ import com.lingnc.enchantisolation.config.PluginSettings;
 import com.lingnc.enchantisolation.service.NamespaceService;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import org.bukkit.Material;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -14,15 +13,26 @@ import org.bukkit.event.inventory.PrepareAnvilEvent;
 import org.bukkit.inventory.AnvilInventory;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Set;
+import java.util.WeakHashMap;
+
 public final class AnvilListener implements Listener {
     private final EnchantIsolation plugin;
-    private final NamespaceService namespaceService;
-    private final PluginSettings settings;
+    private NamespaceService namespaceService;
+    private PluginSettings settings;
+
+    private final WeakHashMap<Player, Long> messageCooldowns = new WeakHashMap<>();
+    private static final long COOLDOWN_MS = 1500L;
 
     public AnvilListener(EnchantIsolation plugin, NamespaceService namespaceService, PluginSettings settings) {
         this.plugin = plugin;
         this.namespaceService = namespaceService;
         this.settings = settings;
+    }
+
+    public void updateSettings(PluginSettings settings, NamespaceService namespaceService) {
+        this.settings = settings;
+        this.namespaceService = namespaceService;
     }
 
     @EventHandler
@@ -40,33 +50,40 @@ public final class AnvilListener implements Listener {
             return;
         }
 
-        String leftNamespace = namespaceService.findDominantNamespace(left);
-        String rightNamespace = namespaceService.findDominantNamespace(right);
+        Set<String> leftSet = namespaceService.getActiveNamespaces(left);
+        Set<String> rightSet = namespaceService.getActiveNamespaces(right);
 
         if (settings.debug()) {
-            plugin.getLogger().info(String.format("[Anvil] left=%s right=%s mode=%s",
-                    leftNamespace == null ? "none" : leftNamespace,
-                    rightNamespace == null ? "none" : rightNamespace,
-                    settings.mode()));
+            plugin.getSLF4JLogger().info("[Anvil] player={} leftNS={} rightNS={} mode={}",
+                    viewer.getName(), leftSet, rightSet, settings.mode());
         }
 
-        boolean shouldBlock = namespaceService.shouldBlockAnvil(leftNamespace, rightNamespace);
-        if (!shouldBlock) {
+        boolean conflict = namespaceService.checkConflict(leftSet, rightSet);
+        if (!conflict) {
             return;
         }
 
         event.setResult(null);
-        if (settings.debug()) {
-            plugin.getLogger().info(String.format("Blocked anvil merge: left=%s, right=%s, mode=%s", leftNamespace, rightNamespace, settings.mode()));
+        if (viewer instanceof Player player) {
+            sendRateLimitedMessage(player);
         }
 
-        if (viewer instanceof Player player) {
-            Component message = LegacyComponentSerializer.legacyAmpersand().deserialize(settings.conflictWarning());
-            player.sendActionBar(message);
+        if (settings.debug()) {
+            plugin.getSLF4JLogger().info("[Anvil] conflict detected -> result cleared");
         }
     }
 
     private boolean isEmpty(ItemStack item) {
         return item == null || item.getType().isAir();
+    }
+
+    private void sendRateLimitedMessage(Player player) {
+        long now = System.currentTimeMillis();
+        Long last = messageCooldowns.get(player);
+        if (last == null || (now - last) > COOLDOWN_MS) {
+            Component message = LegacyComponentSerializer.legacyAmpersand().deserialize(settings.conflictWarning());
+            player.sendActionBar(message);
+            messageCooldowns.put(player, now);
+        }
     }
 }

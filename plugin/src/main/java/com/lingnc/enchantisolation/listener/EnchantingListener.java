@@ -15,13 +15,18 @@ import java.util.Map;
 
 public final class EnchantingListener implements Listener {
     private final EnchantIsolation plugin;
-    private final NamespaceService namespaceService;
-    private final PluginSettings settings;
+    private NamespaceService namespaceService;
+    private PluginSettings settings;
 
     public EnchantingListener(EnchantIsolation plugin, NamespaceService namespaceService, PluginSettings settings) {
         this.plugin = plugin;
         this.namespaceService = namespaceService;
         this.settings = settings;
+    }
+
+    public void updateSettings(PluginSettings settings, NamespaceService namespaceService) {
+        this.settings = settings;
+        this.namespaceService = namespaceService;
     }
 
     @EventHandler

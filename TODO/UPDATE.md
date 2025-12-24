@@ -12,3 +12,9 @@ Ignoring Maven build output .gitignore
 ### fix 2
 NamespaceService 现在对物品类型为 AIR 的情况直接返回 null，合并普通附魔与附魔书的 stored enchants，并在 debug 模式下输出检测到的附魔数与主导命名空间 NamespaceService.java:1-68.
 铁砧事件增加调试日志，打印左右物品的命名空间与当前模式，便于确认事件与配置生效 AnvilListener.java:34-56.
+### fix 3
+新增管理命令 /enchantisolation reload，注册于主类，重载后会刷新监听器引用 EnchantIsolation.java:7-52 EnchantIsolationCommand.java:1-34。
+命令/权限声明更新，bypass 默认关闭，新增 enchantisolation.admin，并注册命令与别名 paper-plugin.yml:1-16。
+命名空间服务支持合并普通附魔与存储附魔，提供集合式检测 getActiveNamespaces、checkConflict，保留原有接口以兼容附魔台逻辑 NamespaceService.java:1-144。
+铁砧监听改为集合互斥判定，使用 SLF4J 输出调试，增加 1.5s Actionbar 频率限制，并支持 reload 更新设置 AnvilListener.java:1-96。
+附魔台监听器支持 reload 刷新配置 EnchantingListener.java:1-47。
